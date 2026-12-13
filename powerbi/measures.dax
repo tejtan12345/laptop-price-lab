@@ -1,0 +1,29 @@
+DEFINE
+    MEASURE listings[Listing Count] = COUNTROWS(listings)
+    MEASURE listings[Median Listing Price] = MEDIAN(listings[actual_price])
+    MEASURE test_predictions[Test Listings] = COUNTROWS(test_predictions)
+    MEASURE test_predictions[MAE] = AVERAGE(test_predictions[absolute_error])
+    MEASURE test_predictions[Baseline MAE] = AVERAGE(test_predictions[baseline_absolute_error])
+    MEASURE test_predictions[MAE Improvement] =
+        DIVIDE([Baseline MAE] - [MAE], [Baseline MAE])
+    MEASURE test_predictions[RMSE] =
+        SQRT(AVERAGEX(test_predictions, POWER(test_predictions[signed_error], 2)))
+    MEASURE test_predictions[Mean Signed Error] = AVERAGE(test_predictions[signed_error])
+    MEASURE test_predictions[Interval Coverage] =
+        DIVIDE(
+            COUNTROWS(FILTER(test_predictions, test_predictions[interval_covered] = TRUE())),
+            [Test Listings]
+        )
+
+EVALUATE
+    ROW(
+        "Listing count", [Listing Count],
+        "Median listing price", [Median Listing Price],
+        "Test listings", [Test Listings],
+        "MAE", [MAE],
+        "Baseline MAE", [Baseline MAE],
+        "MAE improvement", [MAE Improvement],
+        "RMSE", [RMSE],
+        "Mean signed error", [Mean Signed Error],
+        "Interval coverage", [Interval Coverage]
+    )

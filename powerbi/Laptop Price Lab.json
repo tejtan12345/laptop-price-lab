@@ -1,0 +1,7 @@
+{
+  "name": "Laptop Price Lab",
+  "dataColors": ["#0B7568", "#3D63A8", "#BA6844", "#7562A4", "#527678", "#9C555D"],
+  "background": "#F5F7FA",
+  "foreground": "#172A39",
+  "tableAccent": "#0B7568"
+}

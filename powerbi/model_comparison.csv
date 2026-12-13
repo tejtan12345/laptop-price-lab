@@ -1,0 +1,7 @@
+model,cv_mae,cv_mae_sd,parameters,selected
+Histogram gradient boosting,19604.59269581911,574.5553685040891,"{""histgradientboostingregressor__max_leaf_nodes"": 31}",True
+Random forest,21054.50530800598,333.3164589761907,"{""randomforestregressor__min_samples_leaf"": 2}",False
+Ridge,21174.834260772397,418.03224788207854,"{""ridge__alpha"": 1}",False
+Extra trees,21511.610163935544,471.3645910775293,"{""extratreesregressor__min_samples_leaf"": 3}",False
+K-nearest neighbors,25447.763596984736,381.0436541066959,"{""kneighborsregressor__n_neighbors"": 8}",False
+Median baseline,54815.3278145911,568.5659001931374,{},False
