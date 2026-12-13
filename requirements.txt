@@ -1,0 +1,8 @@
+pandas==3.0.3
+numpy==2.4.6
+scikit-learn==1.8.0
+joblib==1.5.3
+pyarrow==26.0.1
+streamlit==1.68.0
+matplotlib==3.10.9
+jupyterlab==4.5.6
